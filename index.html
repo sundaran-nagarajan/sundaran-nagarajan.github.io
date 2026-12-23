@@ -1,116 +1,155 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sundaran Nagarajan | DevOps Engineer</title>
-  <meta name="description" content="DevOps engineer with experience in Kubernetes, Helm, CI/CD and observability. Based in the UAE.">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sundaran Nagarajan | DevOps Engineer</title>
+<meta name="description" content="DevOps engineer with experience in Kubernetes, Helm, CI/CD and observability. Based in the UAE.">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:title" content="Sundaran Nagarajan | DevOps Engineer">
+<meta property="og:description" content="Kubernetes, Helm, CI/CD and observability. Based in the UAE.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <h1>Sundaran Nagarajan</h1>
-      <p class="role">DevOps / Cloud Engineer</p>
-      <p class="tagline">Kubernetes, Helm, CI/CD and observability. Based in the UAE.</p>
-      <div class="buttons">
-        <a class="btn primary" href="Sundaran-Nagarajan-Resume.pdf">Download resume</a>
-        <a class="btn" href="https://github.com/sundaran-nagarajan">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/sundaran-nagarajan-075083457">LinkedIn</a>
-      </div>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main"><div class="wrap">
+  <a class="brand" href="#top">sundaran<span style="color:var(--accent2)">.</span>dev</a>
+  <a class="l" href="#projects">Projects</a><a class="l" href="#how">How I work</a><a class="l" href="#skills">Skills</a><a class="l" href="#experience">Experience</a><a class="l" href="#contact">Contact</a>
+  <button class="ico" id="theme" aria-label="Toggle colour theme">Light</button>
+</div></nav>
+
+<header id="top" class="wrap hero">
+  <div>
+    <div class="hello mono">&gt; hello, I'm</div>
+    <h1>Sundaran Nagarajan</h1>
+    <p class="role">DevOps / Cloud Engineer</p>
+    <p class="sub">I build and run delivery pipelines on Kubernetes, and I like being able to see what a system is doing. Based in the UAE.</p>
+    <div class="badges"><span class="badge"><b>~2 yrs</b> DevOps experience</span><span class="badge">Kubernetes &middot; Helm &middot; CI/CD</span><span class="badge">Metrics &middot; Logs &middot; Traces</span></div>
+    <div class="buttons">
+      <a class="btn primary" href="Sundaran-Nagarajan-Resume.pdf">Download resume</a>
+      <a class="btn" href="https://github.com/sundaran-nagarajan">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/sundaran-nagarajan-075083457">LinkedIn</a>
     </div>
-  </header>
+  </div>
+  <div class="term" aria-label="Terminal demo of commands from my Redwood project">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <pre id="termout" aria-live="off"><noscript>$ helm upgrade --install redwood-demo ./helm/redwood-demo --wait</noscript></pre>
+  </div>
+</header>
 
-  <nav>
-    <div class="wrap">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
+<main id="main" class="wrap">
+
+<section id="projects">
+  <h2 class="rv"><span class="n mono">01</span>Projects</h2>
+  <p class="lead rv">Two independent projects built from scratch to show how I work. They contain no employer code, configuration or data. Click around inside each one.</p>
+
+  <div class="card rv">
+    <h3><a href="https://github.com/sundaran-nagarajan/redwood-cicd-demo">redwood-cicd-demo</a></h3>
+    <p class="meta">GitHub Actions &middot; Docker &middot; Helm &middot; Kubernetes (kind)</p>
+    <p>A small service with tests, a non-root image and a Helm chart. Every push runs the pipeline below. Select a stage to see what it does.</p>
+    <div class="pipe" id="pipe">
+      <button class="step" data-k="lint"><span class="dot"></span>Lint + test<small>ruff, pytest</small></button>
+      <button class="step" data-k="helm"><span class="dot"></span>Helm lint<small>chart checks</small></button>
+      <button class="step" data-k="build"><span class="dot"></span>Build<small>Docker image</small></button>
+      <button class="step" data-k="deploy"><span class="dot"></span>Deploy<small>temporary kind cluster</small></button>
+      <button class="step" data-k="smoke"><span class="dot"></span>Smoke test<small>/health, /</small></button>
     </div>
-  </nav>
+    <div class="detail" id="pipedetail" aria-live="polite"></div>
+  </div>
 
-  <main class="wrap">
-    <section id="about">
-      <h2>About</h2>
-      <p>I am a DevOps engineer with nearly two years of experience, including an internship, at Excelacom Technologies in Chennai. My work covered Kubernetes deployments with Helm, CI/CD automation, secrets management and observability, along with application operations and troubleshooting.</p>
-      <p>I am now based in the UAE and looking for DevOps, Cloud Operations or Platform roles where I can keep growing, especially on AWS. I am available to join once an employment visa is processed.</p>
-    </section>
+  <div class="card rv">
+    <h3><a href="https://github.com/sundaran-nagarajan/panther-observability">panther-observability</a></h3>
+    <p class="meta">Grafana Alloy &middot; Prometheus &middot; Loki &middot; Tempo &middot; Grafana</p>
+    <p>An observability stack in Docker Compose. Select a component to see its role in the data flow.</p>
+    <svg class="flow" viewBox="0 0 820 250" role="group" aria-label="Data flow: app to Alloy to Prometheus, Loki and Tempo, then Grafana">
+      <path d="M150 125 H215"/><path d="M355 105 L440 45"/><path d="M355 125 H440"/><path d="M355 145 L440 205"/>
+      <path d="M580 45 L665 105"/><path d="M580 125 H665"/><path d="M580 205 L665 145"/>
+      <g class="node" data-k="app"><rect x="20" y="95" width="130" height="60"/><text x="85" y="123" text-anchor="middle">Demo app</text><text class="s" x="85" y="140" text-anchor="middle">Flask</text></g>
+      <g class="node" data-k="alloy"><rect x="215" y="95" width="140" height="60"/><text x="285" y="123" text-anchor="middle">Grafana Alloy</text><text class="s" x="285" y="140" text-anchor="middle">collector</text></g>
+      <g class="node" data-k="prom"><rect x="440" y="15" width="140" height="60"/><text x="510" y="43" text-anchor="middle">Prometheus</text><text class="s" x="510" y="60" text-anchor="middle">metrics</text></g>
+      <g class="node" data-k="loki"><rect x="440" y="95" width="140" height="60"/><text x="510" y="123" text-anchor="middle">Loki</text><text class="s" x="510" y="140" text-anchor="middle">logs</text></g>
+      <g class="node" data-k="tempo"><rect x="440" y="175" width="140" height="60"/><text x="510" y="203" text-anchor="middle">Tempo</text><text class="s" x="510" y="220" text-anchor="middle">traces</text></g>
+      <g class="node" data-k="graf"><rect x="665" y="95" width="135" height="60"/><text x="732" y="123" text-anchor="middle">Grafana</text><text class="s" x="732" y="140" text-anchor="middle">dashboards</text></g>
+    </svg>
+    <div class="detail" id="flowdetail" aria-live="polite"></div>
+  </div>
+  <p class="note rv">Everything runs locally and is bound to localhost. Neither project is a production system, and the READMEs say so.</p>
+</section>
 
-    <section id="skills">
-      <h2>Skills</h2>
-      <div class="tier">
-        <strong>Hands-on</strong>
-        <div class="tags">
-          <span>Docker</span><span>Kubernetes</span><span>Helm</span><span>GitHub Actions</span>
-          <span>Linux</span><span>Git</span><span>Prometheus</span><span>Grafana</span>
-          <span>Loki</span><span>Tempo</span><span>Grafana Alloy</span>
-        </div>
-      </div>
-      <div class="tier">
-        <strong>Working knowledge</strong>
-        <div class="tags">
-          <span>Jenkins</span><span>Argo CD</span><span>HashiCorp Vault</span><span>Bash</span><span>YAML</span>
-        </div>
-      </div>
-      <div class="tier">
-        <strong>Foundational, still building</strong>
-        <div class="tags">
-          <span>AWS (EC2, EKS, IAM, S3, VPC basics)</span><span>Python</span>
-        </div>
-      </div>
-    </section>
+<section id="how">
+  <h2 class="rv"><span class="n mono">02</span>How I troubleshoot</h2>
+  <p class="lead rv">Two investigations from my own projects, written the way I would hand them over.</p>
+  <div class="card rv">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-s="s1">Failed upgrade and rollback</button>
+      <button class="tab" role="tab" aria-selected="false" data-s="s2">Slow requests</button>
+    </div>
+    <div class="story on" id="s1">
+      <p><b>Symptom:</b> <code>helm upgrade --wait</code> failed with <code>context deadline exceeded</code>.</p>
+      <ol>
+        <li>Checked the pods. A new pod was in <code>ErrImagePull</code> because I had deployed an image tag that did not exist.</li>
+        <li>The old pods were still serving, so the Deployment's rolling update protected availability.</li>
+        <li>Rolled back with <code>helm rollback</code>, confirmed pods and <code>/health</code> were healthy again.</li>
+      </ol>
+      <p class="note">Lesson: <code>--wait</code> turns a silent bad rollout into a visible failure.</p>
+    </div>
+    <div class="story" id="s2">
+      <p><b>Symptom:</b> the p95 latency panel rises when the <code>/slow</code> endpoint is called.</p>
+      <ol>
+        <li>Spotted the latency change on the Grafana dashboard.</li>
+        <li>Opened the matching trace in Tempo and saw a long <code>inventory-lookup</code> span.</li>
+        <li>Used the log-to-trace link in Loki to connect the warning log line to the same trace.</li>
+      </ol>
+      <p class="note">Lesson: metrics show that something is slow, traces show where, and logs give the context.</p>
+    </div>
+  </div>
+</section>
 
-    <section id="experience">
-      <h2>Experience</h2>
-      <div class="card">
-        <h3>DevOps Engineer</h3>
-        <p class="meta">Excelacom Technologies, Chennai, India &middot; Jul 2025 &ndash; Oct 2026</p>
-        <ul>
-          <li>Operated and troubleshot applications running on Kubernetes.</li>
-          <li>Built and maintained Helm charts and deployment workflows.</li>
-          <li>Automated CI/CD tasks with Jenkins jobs and GitHub Actions.</li>
-          <li>Worked with secrets management using HashiCorp Vault.</li>
-          <li>Worked on observability with Prometheus, Loki, Tempo, Grafana and Grafana Alloy.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>DevOps Intern</h3>
-        <p class="meta">Excelacom Technologies, Chennai, India &middot; Dec 2024 &ndash; Jun 2025</p>
-      </div>
-      <p class="note">Education: B.Tech in Information Technology, Sri Krishna College of Technology, Coimbatore (2025).</p>
-    </section>
+<section id="skills">
+  <h2 class="rv"><span class="n mono">03</span>Skills</h2>
+  <p class="lead rv">Grouped by how confident I am. Filter to see each level.</p>
+  <div class="chips rv">
+    <button class="chip" aria-pressed="true" data-f="all">All</button>
+    <button class="chip" aria-pressed="false" data-f="hands">Hands-on</button>
+    <button class="chip" aria-pressed="false" data-f="work">Working knowledge</button>
+    <button class="chip" aria-pressed="false" data-f="found">Still building</button>
+  </div>
+  <div class="skills rv">
+    <span class="sk" data-t="hands">Docker</span><span class="sk" data-t="hands">Kubernetes</span><span class="sk" data-t="hands">Helm</span><span class="sk" data-t="hands">GitHub Actions</span><span class="sk" data-t="hands">Linux</span><span class="sk" data-t="hands">Git</span><span class="sk" data-t="hands">Prometheus</span><span class="sk" data-t="hands">Grafana</span><span class="sk" data-t="hands">Loki</span><span class="sk" data-t="hands">Tempo</span><span class="sk" data-t="hands">Grafana Alloy</span>
+    <span class="sk" data-t="work">Jenkins</span><span class="sk" data-t="work">Argo CD</span><span class="sk" data-t="work">HashiCorp Vault</span><span class="sk" data-t="work">Bash</span><span class="sk" data-t="work">YAML</span>
+    <span class="sk" data-t="found">AWS (EC2, EKS, IAM, S3, VPC basics)</span><span class="sk" data-t="found">Python</span>
+  </div>
+</section>
 
-    <section id="projects">
-      <h2>Projects</h2>
-      <p class="note">Both projects are independent demonstrations built from scratch. They contain no employer code, configuration or data.</p>
+<section id="experience">
+  <h2 class="rv"><span class="n mono">04</span>Experience</h2>
+  <div class="tl">
+    <div class="card rv">
+      <h3>DevOps Engineer</h3>
+      <p class="meta">Excelacom Technologies, Chennai, India &middot; Jul 2025 &ndash; Oct 2026</p>
+      <ul>
+        <li>Operated and troubleshot applications running on Kubernetes.</li>
+        <li>Built and maintained Helm charts and deployment workflows.</li>
+        <li>Automated CI/CD tasks with Jenkins jobs and GitHub Actions.</li>
+        <li>Worked with secrets management using HashiCorp Vault.</li>
+        <li>Worked on observability with Prometheus, Loki, Tempo, Grafana and Grafana Alloy.</li>
+      </ul>
+    </div>
+    <div class="card rv">
+      <h3>DevOps Intern</h3>
+      <p class="meta">Excelacom Technologies, Chennai, India &middot; Dec 2024 &ndash; Jun 2025</p>
+    </div>
+  </div>
+  <p class="note rv">Education: B.Tech in Information Technology, Sri Krishna College of Technology, Coimbatore (2025).</p>
+</section>
 
-      <div class="card">
-        <h3><a href="https://github.com/sundaran-nagarajan/redwood-cicd-demo">redwood-cicd-demo</a></h3>
-        <p class="meta">GitHub Actions &middot; Docker &middot; Helm &middot; Kubernetes (kind)</p>
-        <p>A small service with unit tests, a non-root Docker image and a Helm chart. A GitHub Actions pipeline lints, tests, builds the image, deploys it to a temporary Kubernetes cluster and runs a smoke test. Includes a practised failed-upgrade and rollback.</p>
-      </div>
-
-      <div class="card">
-        <h3><a href="https://github.com/sundaran-nagarajan/panther-observability">panther-observability</a></h3>
-        <p class="meta">Grafana Alloy &middot; Prometheus &middot; Loki &middot; Tempo &middot; Grafana</p>
-        <p>An observability stack running in Docker Compose. Metrics, logs and traces flow from a demo app through Alloy into Prometheus, Loki and Tempo, with a Grafana dashboard and a link from a log line to its trace. Includes a documented slow-request investigation.</p>
-      </div>
-    </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
-      <p><strong>Location:</strong> United Arab Emirates<br>
-         <strong>Availability:</strong> Available to join once an employment visa is processed.</p>
-      <p><strong>Email:</strong> <a href="mailto:sundaran1108@gmail.com">sundaran1108@gmail.com</a><br>
-         <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/sundaran-nagarajan-075083457">https://www.linkedin.com/in/sundaran-nagarajan-075083457</a><br>
-         <strong>GitHub:</strong> <a href="https://github.com/sundaran-nagarajan">github.com/sundaran-nagarajan</a></p>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">&copy; 2026 Sundaran Nagarajan</div>
-  </footer>
+<section id="contact" class="contact">
+  <h2 class="rv"><span class="n mono">05</span>Contact</h2>
+  <p class="lead rv">Based in the UAE and open to DevOps, Cloud, Platform and other IT roles. Available to join once an employment visa is processed.</p>
+  <p class="rv"><a class="btn primary" href="mailto:sundaran1108@gmail.com">Email me</a><button class="btn" id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/sundaran-nagarajan-075083457">LinkedIn</a><a class="btn" href="https://github.com/sundaran-nagarajan">GitHub</a></p>
+</section>
+</main>
+<footer><div class="wrap">&copy; 2026 Sundaran Nagarajan</div></footer>
+<script src="script.js"></script>
 </body>
 </html>
